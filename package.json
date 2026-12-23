@@ -1,0 +1,26 @@
+{
+  "name": "navette-relay",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Navette relay: a Cloudflare Worker that forwards end-to-end encrypted packets between your devices.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.176.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  }
+}

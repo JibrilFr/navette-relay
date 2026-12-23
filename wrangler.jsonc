@@ -1,0 +1,13 @@
+// Cloudflare deployment settings of the Navette relay.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "navette-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "RELAY", "class_name": "Relay" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Relay"] }],
+  // New connections per home and per minute. The number only has to be unique in the Cloudflare account.
+  "ratelimits": [{ "name": "CONNECTIONS", "namespace_id": "71830", "simple": { "limit": 60, "period": 60 } }],
+  "secrets": { "required": ["SETUP_CODE"] }
+}
